@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel App — Design System & Theme Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────────── */
+    :root {
+      /* Brand Colors */
+      --color-primary:        #FF6B2B;
+      --color-primary-light:  #FF8C5A;
+      --color-primary-dark:   #E85520;
+      --color-primary-10:     rgba(255,107,43,0.10);
+      --color-primary-20:     rgba(255,107,43,0.20);
+      --color-primary-30:     rgba(255,107,43,0.30);
+
+      /* Backgrounds */
+      --color-bg-base:        #0F0F0F;
+      --color-bg-surface:     #1A1A1A;
+      --color-bg-card:        #242424;
+      --color-bg-elevated:    #2E2E2E;
+      --color-bg-overlay:     rgba(0,0,0,0.60);
+      --color-bg-white:       #FFFFFF;
+      --color-bg-light:       #F5F5F5;
+
+      /* Text */
+      --color-text-primary:   #FFFFFF;
+      --color-text-secondary: #B0B0B0;
+      --color-text-muted:     #6E6E6E;
+      --color-text-dark:      #111111;
+      --color-text-on-primary:#FFFFFF;
+
+      /* Semantic */
+      --color-success:        #4CAF50;
+      --color-warning:        #FFC107;
+      --color-error:          #F44336;
+      --color-info:           #2196F3;
+
+      /* Border */
+      --color-border:         rgba(255,255,255,0.10);
+      --color-border-focus:   #FF6B2B;
+
+      /* Typography */
+      --font-family:          'Inter', sans-serif;
+      --font-hero:            clamp(28px, 5vw, 48px);
+      --font-h1:              32px;
+      --font-h2:              24px;
+      --font-h3:              20px;
+      --font-h4:              18px;
+      --font-h5:              16px;
+      --font-h6:              14px;
+      --font-body-lg:         16px;
+      --font-body:            14px;
+      --font-body-sm:         12px;
+      --font-caption:         11px;
+      --font-badge:           10px;
+
+      /* Font Weights */
+      --fw-light:    300;
+      --fw-regular:  400;
+      --fw-medium:   500;
+      --fw-semibold: 600;
+      --fw-bold:     700;
+      --fw-extrabold:800;
+      --fw-black:    900;
+
+      /* Line Heights */
+      --lh-tight:    1.1;
+      --lh-snug:     1.3;
+      --lh-normal:   1.5;
+      --lh-relaxed:  1.7;
+
+      /* Letter Spacing */
+      --ls-tight:   -0.02em;
+      --ls-normal:   0;
+      --ls-wide:     0.04em;
+      --ls-wider:    0.08em;
+      --ls-widest:   0.12em;
+
+      /* Spacing */
+      --space-1:   4px;
+      --space-2:   8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-5:  20px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      /* Radius */
+      --radius-xs:   4px;
+      --radius-sm:   8px;
+      --radius-md:  12px;
+      --radius-lg:  16px;
+      --radius-xl:  20px;
+      --radius-2xl: 24px;
+      --radius-pill:9999px;
+
+      /* Shadows */
+      --shadow-sm:  0 2px 8px rgba(0,0,0,0.25);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.35);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.50);
+      --shadow-primary: 0 4px 20px rgba(255,107,43,0.40);
+      --shadow-primary-lg: 0 8px 32px rgba(255,107,43,0.55);
+
+      /* Transitions */
+      --transition-fast:   all 0.15s ease;
+      --transition-normal: all 0.25s ease;
+      --transition-slow:   all 0.40s ease;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-family);
+      background: #080808;
+      color: var(--color-text-primary);
+      line-height: var(--lh-normal);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--color-primary); text-decoration: none; }
+
+    /* ─────────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────────── */
+    .dashboard-header {
+      background: linear-gradient(135deg, #1A1A1A 0%, #0F0F0F 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dashboard-header .logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .dashboard-header .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--color-primary);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .dashboard-header h1 {
+      font-size: 20px; font-weight: var(--fw-bold);
+      color: var(--color-text-primary);
+    }
+    .dashboard-header p {
+      font-size: 12px; color: var(--color-text-muted); margin-top: 2px;
+    }
+    .header-badge {
+      background: var(--color-primary-10);
+      border: 1px solid var(--color-primary-30);
+      color: var(--color-primary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px; font-weight: var(--fw-semibold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+
+    .dashboard-nav {
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0 48px;
+      display: flex; gap: 4px;
+      overflow-x: auto;
+    }
+    .dashboard-nav a {
+      color: var(--color-text-muted);
+      font-size: 13px; font-weight: var(--fw-medium);
+      padding: 14px 16px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .dashboard-nav a:hover { color: var(--color-text-secondary); }
+    .dashboard-nav a.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+    .dashboard-body {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px;
+      display: flex; flex-direction: column; gap: 64px;
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION HEADERS
+    ───────────────────────────────────────────── */
+    .section-label {
+      font-size: 10px;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: var(--fw-bold);
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+    }
+    .section-divider {
+      width: 40px; height: 3px;
+      background: var(--color-primary);
+      border-radius: var(--radius-pill);
+      margin: 8px 0 28px;
+    }
+
+    /* ─────────────────────────────────────────────
+       GRID HELPERS
+    ───────────────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .grid-auto { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+
+    /* ─────────────────────────────────────────────
+       TOKEN CARD
+    ───────────────────────────────────────────── */
+    .token-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .token-card-swatch {
+      height: 72px;
+    }
+    .token-card-body {
+      padding: 12px 14px;
+    }
+    .token-card-name {
+      font-size: 12px; font-weight: var(--fw-semibold);
+      color: var(--color-text-primary);
+    }
+    .token-card-value {
+      font-size: 10px; color: var(--color-text-muted);
+      font-family: monospace; margin-top: 2px;
+    }
+    .token-card-role {
+      font-size: 10px; color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* ─────────────────────────────────────────────
+       TYPOGRAPHY SPECIMENS
+    ───────────────────────────────────────────── */
+    .type-row {
+      display: flex; align-items: baseline; gap: 24px;
+      padding: 20px 24px;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+    .type-meta {
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+    .type-meta-name {
+      font-size: 11px; font-weight: var(--fw-semibold);
+      color: var(--color-primary); text-transform: uppercase;
+      letter-spacing: var(--ls-wide);
+    }
+    .type-meta-spec {
+      font-size: 10px; color: var(--color-text-muted);
+      margin-top: 2px; font-family: monospace;
+    }
+    .type-specimen { flex: 1; }
+
+    /* ─────────────────────────────────────────────
+       BUTTON SYSTEM
+    ───────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      border: none; cursor: pointer;
+      font-family: var(--font-family);
+      font-weight: var(--fw-semibold);
+      transition: var(--transition-normal);
+      white-space: nowrap;
+      outline: none;
+    }
+
+    /* Sizes */
+    .btn-xs  { padding: 6px 14px;  font-size: 11px; border-radius: var(--radius-pill); }
+    .btn-sm  { padding: 8px 18px;  font-size: 12px; border-radius: var(--radius-pill); }
+    .btn-md  { padding: 12px 24px; font-size: 14px; border-radius: var(--radius-pill); }
+    .btn-lg  { padding: 15px 32px; font-size: 16px; border-radius: var(--radius-pill); }
+    .btn-xl  { padding: 18px 40px; font-size: 18px; border-radius: var(--radius-pill); }
+
+    /* Variants – Primary */
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      box-shadow: var(--shadow-primary);
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-light);
+      box-shadow: var(--shadow-primary-lg);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      background: var(--color-primary-dark);
+      transform: translateY(0);
+      box-shadow: none;
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+    .btn-primary.disabled, .btn-primary[disabled] {
+      background: #3a3a3a; color: #666;
+      box-shadow: none; cursor: not-allowed; transform: none;
+    }
+
+    /* Variants – Secondary */
+    .btn-secondary {
+      background: var(--color-bg-elevated);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+    .btn-secondary:hover {
+      background: #3a3a3a; border-color: rgba(255,255,255,0.2);
+      transform: translateY(-1px);
+    }
+    .btn-secondary:active { background: #444; transform: translateY(0); }
+    .btn-secondary.disabled { background: #222; color: #444; cursor: not-allowed; border-color: #2a2a2a; }
+
+    /* Variants – Outline */
+    .btn-outline {
+      background: transparent;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+    }
+    .btn-outline:hover {
+      background: var(--color-primary-10);
+      transform: translateY(-1px);
+    }
+    .btn-outline:active { background: var(--color-primary-20); transform: none; }
+    .btn-outline.disabled { color: #444; border-color: #333; cursor: not-allowed; }
+
+    /* Variants – Ghost */
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text-secondary);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); color: var(--color-text-primary); }
+    .btn-ghost:active { background: rgba(255,255,255,0.12); }
+    .btn-ghost.disabled { color: #444; cursor: not-allowed; }
+
+    /* Variants – Danger */
+    .btn-danger {
+      background: var(--color-error);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(244,67,54,0.35);
+    }
+    .btn-danger:hover { background: #e53935; transform: translateY(-1px); }
+    .btn-danger:active { background: #c62828; transform: none; }
+
+    /* Icon Button */
+    .btn-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-pill);
+      padding: 0;
+      background: var(--color-bg-elevated);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+      font-size: 18px;
+    }
+    .btn-icon.sm { width: 36px; height: 36px; font-size: 15px; }
+    .btn-icon.lg { width: 54px; height: 54px; font-size: 22px; }
+    .btn-icon:hover { background: #3a3a3a; color: var(--color-text-primary); }
+    .btn-icon.active { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
+    .btn-icon.primary { background: var(--color-primary); color: #fff; }
+    .btn-icon.primary:hover { background: var(--color-primary-light); }
+
+    /* FAB */
+    .btn-fab {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      font-size: 22px;
+      border: none;
+      box-shadow: var(--shadow-primary-lg);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-normal);
+    }
+    .btn-fab:hover { transform: scale(1.08); background: var(--color-primary-light); }
+    .btn-fab:active { transform: scale(0.95); }
+
+    /* States row labels */
+    .state-label {
+      font-size: 10px; color: var(--color-text-muted);
+      font-weight: var(--fw-semibold); text-transform: uppercase;
+      letter-spacing: var(--ls-wide);
+      margin-bottom: 10px;
+    }
+    .state-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+    /* ─────────────────────────────────────────────
+       INPUT SYSTEM
+    ───────────────────────────────────────────── */
+    .input-wrapper { display: flex; flex-direction: column; gap: 6px; }
+    .input-label {
+      font-size: 12px; font-weight: var(--fw-semibold);
+      color: var(--color-text-secondary);
+      letter-spacing: var(--ls-wide);
+    }
+    .input-field {
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-family: var(--font-family);
+      font-size: 14px;
+      color: var(--color-text-primary);
+      outline: none;
+      transition: var(--transition-fast);
+      width: 100%;
+    }
+    .input-field::placeholder { color: var(--color-text-muted); }
+    .input-field:focus { border-color: var(--color-primary); background: var(--color-bg-elevated); box-shadow: 0 0 0 3px var(--color-primary-10); }
+    .input-field.filled { border-color: rgba(255,255,255,0.2); }
+    .input-field.error { border-color: var(--color-error); box-shadow: 0 0 0 3px rgba(244,67,54,0.12); }
+    .input-field.success { border-color: var(--color-success); box-shadow: 0 0 0 3px rgba(76,175,80,0.12); }
+    .input-field:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .input-with-icon { position: relative; }
+    .input-with-icon .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 16px; color: var(--color-text-muted);
+      pointer-events: none;
+    }
+    .input-with-icon .input-field { padding-left: 42px; }
+
+    .search-bar {
+      background: var(--color-bg-card);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      padding: 12px 20px 12px 44px;
+      font-family: var(--font-family);
+      font-size: 14px;
+      color: var(--color-text-primary);
+      outline: none;
+      width: 100%;
+      transition: var(--transition-fast);
+    }
+    .search-bar:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-10); }
+    .search-bar::placeholder { color: var(--color-text-muted); }
+
+    .input-hint { font-size: 11px; color: var(--color-text-muted); }
+    .input-error-msg { font-size: 11px; color: var(--color-error); }
+    .input-success-msg { font-size: 11px; color: var(--color-success); }
+
+    /* ─────────────────────────────────────────────
+       BADGE / TAG / CHIP
+    ───────────────────────────────────────────── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      border-radius: var(--radius-pill);
+      font-weight: var(--fw-semibold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+    .badge-xs  { padding: 2px 8px;  font-size: 9px; }
+    .badge-sm  { padding: 4px 10px; font-size: 10px; }
+    .badge-md  { padding: 5px 12px; font-size: 11px; }
+    .badge-lg  { padding: 6px 14px; font-size: 12px; }
+
+    .badge-primary   { background: var(--color-primary); color: #fff; }
+    .badge-primary-soft { background: var(--color-primary-10); color: var(--color-primary); border: 1px solid var(--color-primary-30); }
+    .badge-success   { background: rgba(76,175,80,0.15); color: #4CAF50; border: 1px solid rgba(76,175,80,0.3); }
+    .badge-warning   { background: rgba(255,193,7,0.15); color: #FFC107; border: 1px solid rgba(255,193,7,0.3); }
+    .badge-error     { background: rgba(244,67,54,0.15); color: #F44336; border: 1px solid rgba(244,67,54,0.3); }
+    .badge-info      { background: rgba(33,150,243,0.15); color: #2196F3; border: 1px solid rgba(33,150,243,0.3); }
+    .badge-neutral   { background: rgba(255,255,255,0.08); color: var(--color-text-secondary); border: 1px solid var(--color-border); }
+    .badge-dot::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* Chip (filter pill) */
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: var(--fw-semibold);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: none;
+      font-family: var(--font-family);
+    }
+    .chip-default {
+      background: var(--color-bg-elevated);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+    }
+    .chip-default:hover { background: #363636; color: var(--color-text-primary); }
+    .chip-active {
+      background: var(--color-primary);
+      color: #fff;
+      box-shadow: var(--shadow-primary);
+    }
+    .chip-active:hover { background: var(--color-primary-light); }
+    .chip-outline {
+      background: transparent;
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+    }
+    .chip-outline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+    /* ─────────────────────────────────────────────
+       CARD SYSTEM
+    ───────────────────────────────────────────── */
+    .card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: var(--transition-normal);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(255,255,255,0.15); }
+    .card-image { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .card-image-placeholder {
+      width: 100%; height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+    }
+    .card-body { padding: 16px; }
+    .card-title { font-size: 16px; font-weight: var(--fw-bold); color: var(--color-text-primary); }
+    .card-subtitle { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+    .card-rating {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255,193,7,0.15); color: #FFC107;
+      padding: 3px 8px; border-radius: var(--radius-pill);
+      font-size: 11px; font-weight: var(--fw-bold);
+    }
+    .card-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .card-dark {
+      background: var(--color-bg-card);
+      border-color: rgba(255,255,255,0.08);
+    }
+    .card-elevated {
+      background: var(--color-bg-elevated);
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: var(--shadow-md);
+    }
+    .card-glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(16px);
+      border-color: rgba(255,255,255,0.10);
+    }
+    .card-primary-border {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-primary);
+    }
+
+    /* ─────────────────────────────────────────────
+       NAVIGATION (Bottom Bar)
+    ───────────────────────────────────────────── */
+    .bottom-nav {
+      display: flex; align-items: center; justify-content: space-around;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 12px 16px;
+      max-width: 360px;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      color: var(--color-text-muted);
+      font-size: 10px; font-weight: var(--fw-semibold);
+      text-transform: uppercase; letter-spacing: var(--ls-wide);
+    }
+    .nav-item:hover { color: var(--color-text-secondary); background: rgba(255,255,255,0.05); }
+    .nav-item.active { color: var(--color-primary); }
+    .nav-item .nav-icon { font-size: 22px; }
+    .nav-item.active .nav-icon-wrap {
+      background: var(--color-primary-10);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+
+    /* Tab Bar */
+    .tab-bar {
+      display: flex; background: var(--color-bg-card);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 2px;
+    }
+    .tab-item {
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: var(--fw-semibold);
+      cursor: pointer; transition: var(--transition-fast);
+      color: var(--color-text-muted);
+      border: none; background: transparent;
+      font-family: var(--font-family);
+    }
+    .tab-item:hover { color: var(--color-text-secondary); }
+    .tab-item.active { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
+
+    /* ─────────────────────────────────────────────
+       ICONS
+    ───────────────────────────────────────────── */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 12px;
+    }
+    .icon-cell {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 14px 8px;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer; transition: var(--transition-fast);
+    }
+    .icon-cell:hover { background: var(--color-bg-elevated); border-color: rgba(255,255,255,0.2); }
+    .icon-cell.active { background: var(--color-primary-10); border-color: var(--color-primary-30); }
+    .icon-cell .icon-glyph { font-size: 22px; line-height: 1; }
+    .icon-cell .icon-name { font-size: 9px; color: var(--color-text-muted); text-align: center; font-weight: var(--fw-medium); }
+
+    /* Icon Containers */
+    .icon-container {
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .icon-container.square-xs  { width: 28px; height: 28px; border-radius: var(--radius-xs); font-size: 13px; }
+    .icon-container.square-sm  { width: 36px; height: 36px; border-radius: var(--radius-sm); font-size: 16px; }
+    .icon-container.square-md  { width: 44px; height: 44px; border-radius: var(--radius-md); font-size: 20px; }
+    .icon-container.square-lg  { width: 56px; height: 56px; border-radius: var(--radius-lg); font-size: 24px; }
+    .icon-container.round-sm   { width: 36px; height: 36px; border-radius: 50%; font-size: 16px; }
+    .icon-container.round-md   { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; }
+    .icon-container.round-lg   { width: 56px; height: 56px; border-radius: 50%; font-size: 24px; }
+
+    /* Icon Container Colors – Default */
+    .ic-dark  { background: var(--color-bg-elevated); color: var(--color-text-secondary); }
+    .ic-dark:hover { background: #3a3a3a; color: var(--color-text-primary); }
+    .ic-primary { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-primary); }
+    .ic-primary:hover { background: var(--color-primary-light); }
+    .ic-primary-soft { background: var(--color-primary-10); color: var(--color-primary); border: 1px solid var(--color-primary-20); }
+    .ic-primary-soft:hover { background: var(--color-primary-20); }
+    .ic-outline { background: transparent; color: var(--color-text-secondary); border: 1.5px solid var(--color-border); }
+    .ic-outline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .ic-active { background: var(--color-primary); color: #fff; }
+    .ic-white { background: rgba(255,255,255,0.12); color: var(--color-text-primary); }
+    .ic-white:hover { background: rgba(255,255,255,0.18); }
+
+    /* ─────────────────────────────────────────────
+       AVATAR
+    ───────────────────────────────────────────── */
+    .avatar {
+      border-radius: 50%;
+      object-fit: cover;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: var(--fw-bold); background: var(--color-primary); color: #fff;
+      flex-shrink: 0;
+    }
+    .avatar-xs  { width: 24px; height: 24px; font-size: 10px; }
+    .avatar-sm  { width: 32px; height: 32px; font-size: 12px; }
+    .avatar-md  { width: 44px; height: 44px; font-size: 16px; }
+    .avatar-lg  { width: 64px; height: 64px; font-size: 22px; }
+    .avatar-xl  { width: 80px; height: 80px; font-size: 28px; }
+    .avatar-border { border: 2.5px solid var(--color-primary); }
+    .avatar-border-white { border: 2px solid rgba(255,255,255,0.4); }
+    .avatar-status { position: relative; display: inline-block; }
+    .avatar-status::after {
+      content: ''; position: absolute; bottom: 1px; right: 1px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--color-success); border: 2px solid var(--color-bg-base);
+    }
+
+    /* ─────────────────────────────────────────────
+       TOGGLE / CHECKBOX / RADIO
+    ───────────────────────────────────────────── */
+    .toggle-row { display: flex; align-items: center; gap: 12px; }
+    .toggle {
+      width: 48px; height: 26px;
+      background: var(--color-bg-elevated);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      position: relative; cursor: pointer;
+      transition: var(--transition-normal);
+    }
+    .toggle.on { background: var(--color-primary); border-color: var(--color-primary); }
+    .toggle::after {
+      content: ''; position: absolute;
+      top: 2px; left: 2px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; box-shadow: var(--shadow-sm);
+      transition: var(--transition-normal);
+    }
+    .toggle.on::after { left: calc(100% - 22px); }
+    .toggle-label { font-size: 14px; color: var(--color-text-secondary); }
+
+    .custom-checkbox {
+      width: 20px; height: 20px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg-card);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition-fast);
+      flex-shrink: 0;
+    }
+    .custom-checkbox.checked { background: var(--color-primary); border-color: var(--color-primary); color: #fff; font-size: 12px; }
+    .custom-checkbox.indeterminate { background: var(--color-bg-elevated); border-color: var(--color-primary); color: var(--color-primary); font-size: 12px; }
+
+    .custom-radio {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg-card);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition-fast);
+      flex-shrink: 0;
+    }
+    .custom-radio.checked { border-color: var(--color-primary); }
+    .custom-radio.checked::after {
+      content: ''; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    /* ─────────────────────────────────────────────
+       SLIDER
+    ───────────────────────────────────────────── */
+    .slider-track {
+      height: 4px; background: var(--color-bg-elevated);
+      border-radius: var(--radius-pill);
+      position: relative;
+    }
+    .slider-fill {
+      height: 100%; border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+    }
+    .slider-thumb {
+      width: 20px; height: 20px;
+      background: #fff; border: 2px solid var(--color-primary);
+      border-radius: 50%; box-shadow: var(--shadow-primary);
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      cursor: pointer;
+    }
+
+    /* ─────────────────────────────────────────────
+       PROGRESS / LOADING
+    ───────────────────────────────────────────── */
+    .progress-bar {
+      height: 6px; background: var(--color-bg-elevated);
+      border-radius: var(--radius-pill); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-light));
+      border-radius: var(--radius-pill);
+      transition: width 0.5s ease;
+    }
+    .progress-thin { height: 3px; }
+    .progress-thick { height: 10px; }
+
+    /* Skeleton */
+    @keyframes skeleton-shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, var(--color-bg-elevated) 25%, #363636 50%, var(--color-bg-elevated) 75%);
+      background-size: 400px 100%;
+      animation: skeleton-shimmer 1.4s infinite;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─────────────────────────────────────────────
+       TOAST / NOTIFICATION
+    ───────────────────────────────────────────── */
+    .toast {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid;
+      font-size: 13px;
+      backdrop-filter: blur(12px);
+      max-width: 360px;
+    }
+    .toast-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .toast-title { font-weight: var(--fw-semibold); margin-bottom: 2px; }
+    .toast-desc { color: var(--color-text-muted); font-size: 12px; }
+
+    .toast-success { background: rgba(76,175,80,0.12); border-color: rgba(76,175,80,0.25); }
+    .toast-success .toast-icon { color: var(--color-success); }
+    .toast-success .toast-title { color: #81c784; }
+
+    .toast-error { background: rgba(244,67,54,0.12); border-color: rgba(244,67,54,0.25); }
+    .toast-error .toast-icon { color: var(--color-error); }
+    .toast-error .toast-title { color: #e57373; }
+
+    .toast-warning { background: rgba(255,193,7,0.10); border-color: rgba(255,193,7,0.25); }
+    .toast-warning .toast-icon { color: var(--color-warning); }
+    .toast-warning .toast-title { color: #ffcc02; }
+
+    .toast-info { background: rgba(33,150,243,0.10); border-color: rgba(33,150,243,0.25); }
+    .toast-info .toast-icon { color: var(--color-info); }
+    .toast-info .toast-title { color: #64b5f6; }
+
+    .toast-primary { background: var(--color-primary-10); border-color: var(--color-primary-30); }
+    .toast-primary .toast-icon { color: var(--color-primary); }
+    .toast-primary .toast-title { color: var(--color-primary-light); }
+
+    /* ─────────────────────────────────────────────
+       GRADIENT SHOWCASE
+    ───────────────────────────────────────────── */
+    .gradient-card {
+      height: 88px; border-radius: var(--radius-lg);
+      display: flex; align-items: flex-end;
+      padding: 12px 16px;
+    }
+    .gradient-card span { font-size: 10px; font-weight: var(--fw-semibold); color: rgba(255,255,255,0.7); font-family: monospace; }
+
+    /* ─────────────────────────────────────────────
+       SPACING & RADIUS VISUAL
+    ───────────────────────────────────────────── */
+    .spacing-bar {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+    }
+    .spacing-block { background: var(--color-primary-20); border: 1px solid var(--color-primary-30); flex-shrink: 0; }
+    .spacing-label { font-size: 11px; color: var(--color-text-secondary); font-family: monospace; }
+    .spacing-value { font-size: 10px; color: var(--color-text-muted); }
+
+    .radius-demo {
+      width: 60px; height: 60px;
+      background: var(--color-bg-elevated);
+      border: 1.5px solid var(--color-primary-30);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .radius-demo span { font-size: 9px; color: var(--color-text-muted); text-align: center; margin-top: 4px; font-family: monospace; }
+
+    /* ─────────────────────────────────────────────
+       LIST ITEM
+    ───────────────────────────────────────────── */
+    .list-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+    .list-item:hover { background: rgba(255,255,255,0.05); }
+    .list-item.active { background: var(--color-primary-10); }
+    .list-item-content { flex: 1; }
+    .list-item-title { font-size: 14px; font-weight: var(--fw-medium); color: var(--color-text-primary); }
+    .list-item-sub { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+    .list-item-trailing { font-size: 12px; color: var(--color-text-muted); }
+
+    /* ─────────────────────────────────────────────
+       DIVIDERS
+    ───────────────────────────────────────────── */
+    .divider { border: none; border-top: 1px solid var(--color-border); margin: 16px 0; }
+    .divider-text {
+      display: flex; align-items: center; gap: 12px; color: var(--color-text-muted);
+      font-size: 11px; letter-spacing: var(--ls-wide); text-transform: uppercase;
+    }
+    .divider-text::before, .divider-text::after {
+      content: ''; flex: 1; height: 1px; background: var(--color-border);
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO SECTION DEMO
+    ───────────────────────────────────────────── */
+    .hero-demo {
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      background: linear-gradient(160deg, #1a2a3a 0%, #0d1a24 100%);
+      padding: 48px 40px;
+      position: relative;
+    }
+    .hero-demo::before {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0; left: 50%;
+      background: radial-gradient(ellipse at 80% 50%, rgba(255,107,43,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────────── */
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--color-text-muted); }
+    .text-secondary { color: var(--color-text-secondary); }
+    .text-primary-color { color: var(--color-primary); }
+    .font-mono { font-family: monospace; }
+    .rounded-bg {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+    .section { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="dashboard-header">
+  <div class="logo">
+    <div class="logo-icon">🌍</div>
+    <div>
+      <h1>Travel App — Design System</h1>
+      <p>Theme Reference Dashboard · All tokens, states & components</p>
+    </div>
+  </div>
+  <span class="header-badge">v1.0 · Theme Reference</span>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="dashboard-nav">
+  <a href="#colors" class="active">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#buttons">Buttons</a>
+  <a href="#inputs">Inputs</a>
+  <a href="#icons">Icons</a>
+  <a href="#badges">Badges & Chips</a>
+  <a href="#cards">Cards</a>
+  <a href="#navigation">Navigation</a>
+  <a href="#forms">Form Controls</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#gradients">Gradients</a>
+  <a href="#spacing">Spacing & Radius</a>
+  <a href="#hero">Hero Demo</a>
+</nav>
+
+<div class="dashboard-body">
+
+  <!-- ══════════════════════════════════════════
+       1. COLOR TOKENS
+  ══════════════════════════════════════════ -->
+  <section id="colors" class="section">
+    <div class="section-label">01 · Foundation</div>
+    <div class="section-title">Color System</div>
+    <div class="section-divider"></div>
+
+    <!-- Brand Accent -->
+    <div class="section-desc">Brand Accent — Primary Orange</div>
+    <div class="grid-5 mb-4">
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#E85520"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Primary Dark</div>
+          <div class="token-card-value">#E85520</div>
+          <div class="token-card-role">Pressed / Active</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#FF6B2B"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Primary</div>
+          <div class="token-card-value">#FF6B2B</div>
+          <div class="token-card-role">Default CTA, accent</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#FF8C5A"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Primary Light</div>
+          <div class="token-card-value">#FF8C5A</div>
+          <div class="token-card-role">Hover state</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:rgba(255,107,43,0.20)"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Primary 20%</div>
+          <div class="token-card-value">rgba(255,107,43,0.20)</div>
+          <div class="token-card-role">Soft bg / hover overlay</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:rgba(255,107,43,0.10)"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Primary 10%</div>
+          <div class="token-card-value">rgba(255,107,43,0.10)</div>
+          <div class="token-card-role">Tag bg / icon bg</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backgrounds -->
+    <div class="section-desc">Background Scale</div>
+    <div class="grid-6 mb-4">
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#0F0F0F; border: 1px solid #222"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Base</div>
+          <div class="token-card-value">#0F0F0F</div>
+          <div class="token-card-role">App background</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#1A1A1A"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Surface</div>
+          <div class="token-card-value">#1A1A1A</div>
+          <div class="token-card-role">Panels / nav</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#242424"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Card</div>
+          <div class="token-card-value">#242424</div>
+          <div class="token-card-role">Cards / sheets</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#2E2E2E"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Elevated</div>
+          <div class="token-card-value">#2E2E2E</div>
+          <div class="token-card-role">Inputs / chips</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#FFFFFF"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">White</div>
+          <div class="token-card-value">#FFFFFF</div>
+          <div class="token-card-role">Splash / light mode</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#F5F5F5"></div>
+        <div class="token-card-body">
+          <div class="token-card-name">Light</div>
+          <div class="token-card-value">#F5F5F5</div>
+          <div class="token-card-role">Light bg</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Colors -->
+    <div class="section-desc">Text Scale</div>
+    <div class="grid-4 mb-4">
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:#0F0F0F">Aa</div>
+        <div class="token-card-body">
+          <div class="token-card-name">Text Primary</div>
+          <div class="token-card-value">#FFFFFF</div>
+          <div class="token-card-role">Headlines, body on dark</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#B0B0B0; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:#0F0F0F">Aa</div>
+        <div class="token-card-body">
+          <div class="token-card-name">Text Secondary</div>
+          <div class="token-card-value">#B0B0B0</div>
+          <div class="token-card-role">Subtext, labels</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#6E6E6E; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:#fff">Aa</div>
+        <div class="token-card-body">
+          <div class="token-card-name">Text Muted</div>
+          <div class="token-card-value">#6E6E6E</div>
+          <div class="token-card-role">Placeholders, hints</div>
+        </div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#111111; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:#fff">Aa</div>
+        <div class="token-card-body">
+          <div class="token-card-name">Text Dark</div>
+          <div class="token-card-value">#111111</div>
+          <div class="token-card-role">Text on white/light bg</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Semantic Colors -->
+    <div class="section-desc">Semantic / Status Colors</div>
+    <div class="grid-4">
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#4CAF50"></div>
+        <div class="token-card-body"><div class="token-card-name">Success</div><div class="token-card-value">#4CAF50</div><div class="token-card-role">Confirmations, checkmarks</div></div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#FFC107"></div>
+        <div class="token-card-body"><div class="token-card-name">Warning</div><div class="token-card-value">#FFC107</div><div class="token-card-role">Ratings, caution states</div></div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#F44336"></div>
+        <div class="token-card-body"><div class="token-card-name">Error</div><div class="token-card-value">#F44336</div><div class="token-card-role">Errors, destructive actions</div></div>
+      </div>
+      <div class="token-card">
+        <div class="token-card-swatch" style="background:#2196F3"></div>
+        <div class="token-card-body"><div class="token-card-name">Info</div><div class="token-card-value">#2196F3</div><div class="token-card-role">Informational messages</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       2. TYPOGRAPHY
+  ══════════════════════════════════════════ -->
+  <section id="typography" class="section">
+    <div class="section-label">02 · Typography</div>
+    <div class="section-title">Type Scale</div>
+    <div class="section-desc">Font: Inter · Weights: 300–900 · All sizes in px</div>
+    <div class="section-divider"></div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Hero</div>
+        <div class="type-meta-spec">48px / Black 900 / -0.02em</div>
+      </div>
+      <div class="type-specimen" style="font-size:48px; font-weight:900; letter-spacing:-0.02em; line-height:1.1">Unlock the World</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">H1</div>
+        <div class="type-meta-spec">32px / ExtraBold 800 / -0.02em</div>
+      </div>
+      <div class="type-specimen" style="font-size:32px; font-weight:800; letter-spacing:-0.02em">Explore Destinations</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">H2</div>
+        <div class="type-meta-spec">24px / Bold 700 / -0.01em</div>
+      </div>
+      <div class="type-specimen" style="font-size:24px; font-weight:700; letter-spacing:-0.01em">Popular Destinations</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">H3</div>
+        <div class="type-meta-spec">20px / SemiBold 600 / 0</div>
+      </div>
+      <div class="type-specimen" style="font-size:20px; font-weight:600">Good Morning, Lisbon</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">H4</div>
+        <div class="type-meta-spec">18px / SemiBold 600 / 0</div>
+      </div>
+      <div class="type-specimen" style="font-size:18px; font-weight:600">Today's Route</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">H5</div>
+        <div class="type-meta-spec">16px / Medium 500 / 0</div>
+      </div>
+      <div class="type-specimen" style="font-size:16px; font-weight:500">View All Destinations</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">H6 / Label</div>
+        <div class="type-meta-spec">14px / SemiBold 600 / +0.04em</div>
+      </div>
+      <div class="type-specimen" style="font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase">SECTION LABEL</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Body LG</div>
+        <div class="type-meta-spec">16px / Regular 400 / 1.7</div>
+      </div>
+      <div class="type-specimen" style="font-size:16px; font-weight:400; line-height:1.7; color:#B0B0B0">Organize your trips, discover new destinations, and secure memorable experiences across the globe.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Body</div>
+        <div class="type-meta-spec">14px / Regular 400 / 1.5</div>
+      </div>
+      <div class="type-specimen" style="font-size:14px; font-weight:400; line-height:1.5; color:#B0B0B0">Book activities, local tours, and unique stays with trusted hosts around the world.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Body SM</div>
+        <div class="type-meta-spec">12px / Regular 400 / 1.5</div>
+      </div>
+      <div class="type-specimen" style="font-size:12px; font-weight:400; line-height:1.5; color:#6E6E6E">Bali, Indonesia · 7 Activities · Sunny 30°C</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Caption</div>
+        <div class="type-meta-spec">11px / Medium 500 / +0.02em</div>
+      </div>
+      <div class="type-specimen" style="font-size:11px; font-weight:500; letter-spacing:0.02em; color:#6E6E6E">Sunday, 6 June · 4 PM – 7 PM</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">Badge / Tag</div>
+        <div class="type-meta-spec">10px / Bold 700 / +0.08em</div>
+      </div>
+      <div class="type-specimen" style="font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color: var(--color-primary)">POPULAR · VIEW ALL · ONGOING</div>
+    </div>
+
+    <!-- Font Weights -->
+    <div style="margin-top: 32px">
+      <div class="section-desc">Font Weight Scale</div>
+      <div class="rounded-bg">
+        <div class="grid-auto">
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:300">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">Light 300</div>
+          </div>
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:400">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">Regular 400</div>
+          </div>
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:500">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">Medium 500</div>
+          </div>
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:600">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">SemiBold 600</div>
+          </div>
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:700">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">Bold 700</div>
+          </div>
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:800">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">ExtraBold 800</div>
+          </div>
+          <div style="text-align:center; padding: 12px 20px; background: var(--color-bg-card); border-radius: var(--radius-md); min-width:80px">
+            <div style="font-size:22px; font-weight:900">Ag</div>
+            <div style="font-size:10px; color: var(--color-text-muted); margin-top:4px">Black 900</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       3. BUTTONS
+  ══════════════════════════════════════════ -->
+  <section id="buttons" class="section">
+    <div class="section-label">03 · Interaction</div>
+    <div class="section-title">Button System</div>
+    <div class="section-desc">All variants, sizes, and interaction states</div>
+    <div class="section-divider"></div>
+
+    <!-- State Matrix -->
+    <div class="section-desc">Primary Button — All States</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-6 items-center flex-wrap">
+        <div class="state-col">
+          <div class="state-label">Default</div>
+          <button class="btn btn-primary btn-md">Get Started</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Hover</div>
+          <button class="btn btn-md" style="background:var(--color-primary-light);color:#fff;border-radius:var(--radius-pill);box-shadow:var(--shadow-primary-lg);transform:translateY(-1px)">Get Started</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Active/Pressed</div>
+          <button class="btn btn-md" style="background:var(--color-primary-dark);color:#fff;border-radius:var(--radius-pill)">Get Started</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Focused</div>
+          <button class="btn btn-primary btn-md" style="outline:2px solid var(--color-primary);outline-offset:3px">Get Started</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Loading</div>
+          <button class="btn btn-primary btn-md" style="opacity:0.8">
+            <span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite"></span>
+            Loading…
+          </button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Disabled</div>
+          <button class="btn btn-primary btn-md disabled" disabled>Get Started</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">With Icon</div>
+          <button class="btn btn-primary btn-md">🚀 Book Now</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Icon Right</div>
+          <button class="btn btn-primary btn-md">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Variants -->
+    <div class="section-desc">All Variants — Default State</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-4 flex-wrap items-center">
+        <button class="btn btn-primary btn-md">Primary</button>
+        <button class="btn btn-secondary btn-md">Secondary</button>
+        <button class="btn btn-outline btn-md">Outline</button>
+        <button class="btn btn-ghost btn-md">Ghost</button>
+        <button class="btn btn-danger btn-md">Danger</button>
+      </div>
+    </div>
+
+    <!-- Size Scale -->
+    <div class="section-desc">Size Scale</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-4 flex-wrap items-center">
+        <button class="btn btn-primary btn-xs">XS Button</button>
+        <button class="btn btn-primary btn-sm">SM Button</button>
+        <button class="btn btn-primary btn-md">MD Button</button>
+        <button class="btn btn-primary btn-lg">LG Button</button>
+        <button class="btn btn-primary btn-xl">XL Button</button>
+      </div>
+    </div>
+
+    <!-- Icon Buttons -->
+    <div class="section-desc">Icon Buttons — Shapes & States</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-4 flex-wrap items-center">
+        <!-- Default -->
+        <div class="state-col">
+          <div class="state-label">Default</div>
+          <button class="btn btn-icon">🔍</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Hover</div>
+          <button class="btn btn-icon" style="background:#3a3a3a;color:#fff">🔍</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Active</div>
+          <button class="btn btn-icon active">🔍</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Primary</div>
+          <button class="btn btn-icon primary">🔍</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">SM</div>
+          <button class="btn btn-icon sm">←</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">LG</div>
+          <button class="btn btn-icon lg">🗺️</button>
+        </div>
+        <div class="state-col">
+          <div class="state-label">FAB</div>
+          <button class="btn-fab">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       4. INPUTS
+  ══════════════════════════════════════════ -->
+  <section id="inputs" class="section">
+    <div class="section-label">04 · Forms</div>
+    <div class="section-title">Input Fields</div>
+    <div class="section-desc">All states: Default, Focus, Filled, Error, Success, Disabled</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-3">
+      <!-- Search -->
+      <div class="input-wrapper">
+        <label class="input-label">Search Bar (Default)</label>
+        <div class="input-with-icon">
+          <span class="input-icon">🔍</span>
+          <input class="search-bar" type="text" placeholder="Search destinations…" />
+        </div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Search Bar (Focus)</label>
+        <div class="input-with-icon">
+          <span class="input-icon">🔍</span>
+          <input class="search-bar" type="text" placeholder="Search destinations…" style="border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-10)" />
+        </div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Search Bar (Filled)</label>
+        <div class="input-with-icon">
+          <span class="input-icon">🔍</span>
+          <input class="search-bar" type="text" value="Manarola, Italy" style="border-color:rgba(255,255,255,0.2)" />
+        </div>
+      </div>
+
+      <!-- Standard Input -->
+      <div class="input-wrapper">
+        <label class="input-label">Text Input (Default)</label>
+        <input class="input-field" type="text" placeholder="Enter your name" />
+        <div class="input-hint">This is a helpful hint</div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Text Input (Focus)</label>
+        <input class="input-field" type="text" placeholder="Enter your name" style="border-color:var(--color-primary);background:var(--color-bg-elevated);box-shadow:0 0 0 3px var(--color-primary-10)" />
+        <div class="input-hint">This is a helpful hint</div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Text Input (Filled)</label>
+        <input class="input-field filled" type="text" value="Lisbon Rohi" />
+        <div class="input-hint">Looking good!</div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Error State</label>
+        <input class="input-field error" type="text" value="invalid@" />
+        <div class="input-error-msg">⚠ Please enter a valid email address</div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Success State</label>
+        <input class="input-field success" type="text" value="lisbon@travel.com" />
+        <div class="input-success-msg">✓ Looks great!</div>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Disabled State</label>
+        <input class="input-field" type="text" placeholder="Not editable" disabled />
+        <div class="input-hint" style="opacity:0.4">Field is disabled</div>
+      </div>
+    </div>
+
+    <!-- Textarea -->
+    <div style="margin-top: 24px" class="grid-2">
+      <div class="input-wrapper">
+        <label class="input-label">Textarea (Default)</label>
+        <textarea class="input-field" rows="3" placeholder="Describe your trip…" style="resize:vertical"></textarea>
+      </div>
+      <div class="input-wrapper">
+        <label class="input-label">Textarea (Focus)</label>
+        <textarea class="input-field" rows="3" style="border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-10);resize:vertical">Exploring the coastal towns of Italy for 7 days…</textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       5. ICONS
+  ══════════════════════════════════════════ -->
+  <section id="icons" class="section">
+    <div class="section-label">05 · Iconography</div>
+    <div class="section-title">Icons & Containers</div>
+    <div class="section-desc">All icon shapes, border styles, and color states (default / hover / active / selected)</div>
+    <div class="section-divider"></div>
+
+    <!-- Icon Library -->
+    <div class="section-desc">App Icon Set</div>
+    <div class="icon-grid mb-4">
+      <div class="icon-cell"><span class="icon-glyph">🏠</span><span class="icon-name">Home</span></div>
+      <div class="icon-cell active"><span class="icon-glyph">🧭</span><span class="icon-name">Explore</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🗺️</span><span class="icon-name">Map</span></div>
+      <div class="icon-cell"><span class="icon-glyph">👤</span><span class="icon-name">Profile</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🔍</span><span class="icon-name">Search</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🔔</span><span class="icon-name">Notify</span></div>
+      <div class="icon-cell"><span class="icon-glyph">❤️</span><span class="icon-name">Favourite</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🔖</span><span class="icon-name">Save</span></div>
+      <div class="icon-cell"><span class="icon-glyph">📍</span><span class="icon-name">Location</span></div>
+      <div class="icon-cell"><span class="icon-glyph">⭐</span><span class="icon-name">Rating</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🌤️</span><span class="icon-name">Weather</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🏃</span><span class="icon-name">Activity</span></div>
+      <div class="icon-cell"><span class="icon-glyph">✈️</span><span class="icon-name">Flight</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🏨</span><span class="icon-name">Hotel</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🚗</span><span class="icon-name">Transport</span></div>
+      <div class="icon-cell"><span class="icon-glyph">⚙️</span><span class="icon-name">Settings</span></div>
+      <div class="icon-cell"><span class="icon-glyph">📷</span><span class="icon-name">Camera</span></div>
+      <div class="icon-cell"><span class="icon-glyph">🗓️</span><span class="icon-name">Calendar</span></div>
+      <div class="icon-cell"><span class="icon-glyph">↩️</span><span class="icon-name">Back</span></div>
+      <div class="icon-cell"><span class="icon-glyph">⬅️</span><span class="icon-name">Arrow L</span></div>
+      <div class="icon-cell"><span class="icon-glyph">➡️</span><span class="icon-name">Arrow R</span></div>
+      <div class="icon-cell"><span class="icon-glyph">✕</span><span class="icon-name">Close</span></div>
+      <div class="icon-cell"><span class="icon-glyph">＋</span><span class="icon-name">Add</span></div>
+      <div class="icon-cell"><span class="icon-glyph">⋯</span><span class="icon-name">More</span></div>
+    </div>
+
+    <!-- Icon Container Shapes -->
+    <div class="section-desc">Container Shapes — Square vs Round</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-6 flex-wrap items-center">
+        <div class="state-col">
+          <div class="state-label">Square XS</div>
+          <span class="icon-container square-xs ic-dark">🔍</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Square SM</div>
+          <span class="icon-container square-sm ic-dark">🔍</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Square MD</div>
+          <span class="icon-container square-md ic-dark">🔍</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Square LG</div>
+          <span class="icon-container square-lg ic-dark">🔍</span>
+        </div>
+        <div style="width:1px;height:60px;background:var(--color-border)"></div>
+        <div class="state-col">
+          <div class="state-label">Round SM</div>
+          <span class="icon-container round-sm ic-dark">🔍</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Round MD</div>
+          <span class="icon-container round-md ic-dark">🔍</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Round LG</div>
+          <span class="icon-container round-lg ic-dark">🔍</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Icon Color States -->
+    <div class="section-desc">Icon Color States (Before & After Selection)</div>
+    <div class="rounded-bg">
+      <div class="flex gap-6 flex-wrap items-center">
+        <div class="state-col">
+          <div class="state-label">Default</div>
+          <span class="icon-container round-md ic-dark">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Hover</div>
+          <span class="icon-container round-md ic-dark" style="background:#3a3a3a;color:#fff">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Selected</div>
+          <span class="icon-container round-md ic-active">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Primary Soft</div>
+          <span class="icon-container round-md ic-primary-soft">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Outline</div>
+          <span class="icon-container round-md ic-outline">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Outline Hover</div>
+          <span class="icon-container round-md ic-outline" style="border-color:var(--color-primary);color:var(--color-primary)">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">White Glass</div>
+          <span class="icon-container round-md ic-white">🗺️</span>
+        </div>
+        <div class="state-col">
+          <div class="state-label">Primary Filled</div>
+          <span class="icon-container round-md ic-primary">🗺️</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       6. BADGES & CHIPS
+  ══════════════════════════════════════════ -->
+  <section id="badges" class="section">
+    <div class="section-label">06 · Labels</div>
+    <div class="section-title">Badges, Tags & Filter Chips</div>
+    <div class="section-desc">Sizes, semantic variants, and filter chip states</div>
+    <div class="section-divider"></div>
+
+    <!-- Badge Variants -->
+    <div class="section-desc">Badge Variants</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-3 flex-wrap items-center">
+        <span class="badge badge-primary badge-md">Primary</span>
+        <span class="badge badge-primary-soft badge-md">Accent Soft</span>
+        <span class="badge badge-success badge-md">● On Going</span>
+        <span class="badge badge-warning badge-md">★ 4.9</span>
+        <span class="badge badge-error badge-md">Cancelled</span>
+        <span class="badge badge-info badge-md">New</span>
+        <span class="badge badge-neutral badge-md">Neutral</span>
+      </div>
+    </div>
+
+    <!-- Badge Sizes -->
+    <div class="section-desc">Badge Sizes</div>
+    <div class="rounded-bg mb-4">
+      <div class="flex gap-3 flex-wrap items-center">
+        <span class="badge badge-primary badge-xs">XS</span>
+        <span class="badge badge-primary badge-sm">SM Badge</span>
+        <span class="badge badge-primary badge-md">MD Badge</span>
+        <span class="badge badge-primary badge-lg">LG Badge</span>
+      </div>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="section-desc">Filter / Category Chips — Before & After Selection</div>
+    <div class="rounded-bg">
+      <div class="flex gap-3 flex-wrap items-center mb-3">
+        <button class="chip chip-active">All</button>
+        <button class="chip chip-default">Mountain</button>
+        <button class="chip chip-default">Waterfall</button>
+        <button class="chip chip-default">Ocean</button>
+        <button class="chip chip-default">City</button>
+        <button class="chip chip-default">Desert</button>
+      </div>
+      <div class="divider-text" style="font-size:10px;margin:16px 0">State Variations</div>
+      <div class="flex gap-3 flex-wrap items-center">
+        <button class="chip chip-default">Unselected</button>
+        <button class="chip chip-active">Selected ✓</button>
+        <button class="chip chip-outline">Outline Default</button>
+        <button class="chip chip-outline" style="border-color:var(--color-primary);color:var(--color-primary)">Outline Selected</button>
+        <button class="chip chip-default" style="opacity:0.4;cursor:not-allowed">Disabled</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       7. CARDS
+  ══════════════════════════════════════════ -->
+  <section id="cards" class="section">
+    <div class="section-label">07 · Containers</div>
+    <div class="section-title">Card System</div>
+    <div class="section-desc">Variants and interactive states</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-4 mb-4">
+      <!-- Standard Card -->
+      <div class="card">
+        <div class="card-image-placeholder" style="background:linear-gradient(135deg,#1a2a4a,#0d1a2a)">🏖️</div>
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="card-rating">★ 4.9</span>
+            <span class="icon-container round-sm ic-dark" style="font-size:14px">❤️</span>
+          </div>
+          <div class="card-title">Manarola</div>
+          <div class="card-subtitle">📍 Cinque Terre, Italy</div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:12px;color:var(--color-text-muted)">From $120/night</span>
+          <button class="btn btn-primary btn-xs">Book Now</button>
+        </div>
+      </div>
+
+      <!-- Dark Card -->
+      <div class="card card-dark">
+        <div class="card-image-placeholder" style="background:linear-gradient(135deg,#1a3a2a,#0d2a1a)">🌴</div>
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="card-rating">★ 4.8</span>
+            <span class="badge badge-primary-soft badge-xs">Popular</span>
+          </div>
+          <div class="card-title">Nangyuan Island</div>
+          <div class="card-subtitle">📍 Suratthani, Thailand</div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:12px;color:var(--color-text-muted)">7 Activities</span>
+          <button class="btn btn-outline btn-xs">Explore</button>
+        </div>
+      </div>
+
+      <!-- Elevated Card -->
+      <div class="card card-elevated">
+        <div class="card-image-placeholder" style="background:linear-gradient(135deg,#2a1a3a,#1a0d2a)">🏔️</div>
+        <div class="card-body">
+          <span class="badge badge-success badge-xs mb-2" style="display:inline-flex">● On Going</span>
+          <div class="card-title" style="margin-top:8px">Today Route</div>
+          <div class="card-subtitle">Sunday, 6 June</div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:12px;color:var(--color-text-muted)">☀️ Sunny 30°C</span>
+          <button class="btn btn-primary btn-xs">View Map</button>
+        </div>
+      </div>
+
+      <!-- Selected/Active Card -->
+      <div class="card card-primary-border">
+        <div class="card-image-placeholder" style="background:linear-gradient(135deg,#3a2a1a,#2a1a0d)">🏜️</div>
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="card-rating">★ 5.0</span>
+            <span class="badge badge-primary badge-xs">Selected ✓</span>
+          </div>
+          <div class="card-title">Sahara Desert</div>
+          <div class="card-subtitle">📍 Morocco</div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:12px;color:var(--color-primary)">Added to trip</span>
+          <button class="btn btn-primary btn-xs">✓ Added</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal / List Card -->
+    <div class="section-desc">Horizontal Card (List View)</div>
+    <div class="flex flex-col gap-3">
+      <div class="card" style="display:flex;flex-direction:row;border-radius:var(--radius-lg)">
+        <div style="width:80px;min-width:80px;background:linear-gradient(135deg,#1a2a4a,#0d1a2a);border-radius:var(--radius-lg) 0 0 var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:28px">🏖️</div>
+        <div style="flex:1;padding:14px 16px">
+          <div class="flex items-center justify-between">
+            <div class="card-title">Manarola</div>
+            <span class="card-rating">★ 4.9</span>
+          </div>
+          <div class="card-subtitle">📍 Cinque Terre · 3 nights</div>
+        </div>
+        <div style="padding:14px 16px;display:flex;align-items:center">
+          <button class="btn btn-primary btn-sm">Book</button>
+        </div>
+      </div>
+      <div class="card card-dark" style="display:flex;flex-direction:row;border-radius:var(--radius-lg)">
+        <div style="width:80px;min-width:80px;background:linear-gradient(135deg,#1a3a2a,#0d2a1a);border-radius:var(--radius-lg) 0 0 var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:28px">🌴</div>
+        <div style="flex:1;padding:14px 16px">
+          <div class="flex items-center justify-between">
+            <div class="card-title">Nangyuan Island</div>
+            <span class="badge badge-success badge-xs">● Ongoing</span>
+          </div>
+          <div class="card-subtitle">📍 Thailand · 7 Activities</div>
+        </div>
+        <div style="padding:14px 16px;display:flex;align-items:center">
+          <button class="btn btn-secondary btn-sm">Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       8. NAVIGATION
+  ══════════════════════════════════════════ -->
+  <section id="navigation" class="section">
+    <div class="section-label">08 · Navigation</div>
+    <div class="section-title">Navigation Patterns</div>
+    <div class="section-desc">Bottom navigation bar, tab bar, and header elements</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-2">
+      <!-- Bottom Nav -->
+      <div>
+        <div class="section-desc">Bottom Navigation Bar</div>
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <div class="nav-item active">
+              <div class="nav-icon-wrap">
+                <span class="nav-icon">🏠</span>
+              </div>
+            </div>
+            <span>Home</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">🧭</span>
+            <span>Explore</span>
+          </div>
+          <div class="nav-item">
+            <button class="btn-fab" style="width:44px;height:44px;font-size:18px">+</button>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">🗺️</span>
+            <span>Map</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+          </div>
+        </div>
+        <div class="section-desc" style="margin-top:24px">Nav Item States</div>
+        <div class="rounded-bg">
+          <div class="flex gap-4 flex-wrap">
+            <div class="nav-item" style="border:1px solid var(--color-border);border-radius:var(--radius-md)">
+              <span style="font-size:22px">🏠</span>
+              <span style="font-size:10px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600">Default</span>
+            </div>
+            <div class="nav-item active" style="border:1px solid var(--color-primary-30);border-radius:var(--radius-md)">
+              <span style="font-size:22px">🧭</span>
+              <span style="font-size:10px;color:var(--color-primary);text-transform:uppercase;letter-spacing:0.08em;font-weight:600">Active</span>
+            </div>
+            <div class="nav-item" style="border:1px solid var(--color-border);border-radius:var(--radius-md);opacity:0.4">
+              <span style="font-size:22px">🗺️</span>
+              <span style="font-size:10px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600">Disabled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div>
+        <div class="section-desc">Segmented Tab Bar</div>
+        <div class="tab-bar mb-4">
+          <button class="tab-item active">All</button>
+          <button class="tab-item">Mountain</button>
+          <button class="tab-item">Waterfall</button>
+          <button class="tab-item">Ocean</button>
+        </div>
+        <div class="section-desc">Underline Tab Style</div>
+        <div class="rounded-bg">
+          <div class="flex" style="border-bottom:1px solid var(--color-border)">
+            <button style="padding:12px 20px;border:none;background:transparent;font-family:var(--font-family);font-size:14px;font-weight:600;color:var(--color-primary);border-bottom:2px solid var(--color-primary);margin-bottom:-1px;cursor:pointer">Overview</button>
+            <button style="padding:12px 20px;border:none;background:transparent;font-family:var(--font-family);font-size:14px;font-weight:500;color:var(--color-text-muted);cursor:pointer">Activities</button>
+            <button style="padding:12px 20px;border:none;background:transparent;font-family:var(--font-family);font-size:14px;font-weight:500;color:var(--color-text-muted);cursor:pointer">Reviews</button>
+            <button style="padding:12px 20px;border:none;background:transparent;font-family:var(--font-family);font-size:14px;font-weight:500;color:var(--color-text-muted);cursor:pointer">Photos</button>
+          </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="section-desc" style="margin-top:24px">App Top Header</div>
+        <div class="rounded-bg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-md avatar-status">LR</div>
+              <div>
+                <div style="font-size:11px;color:var(--color-text-muted);font-weight:500">Good Morning</div>
+                <div style="font-size:16px;font-weight:700">Lisbon Rohi</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <span class="icon-container round-sm ic-dark">🔔</span>
+              <span class="icon-container round-sm ic-dark">⋯</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       9. FORM CONTROLS
+  ══════════════════════════════════════════ -->
+  <section id="forms" class="section">
+    <div class="section-label">09 · Controls</div>
+    <div class="section-title">Toggles, Checkboxes, Radios & Sliders</div>
+    <div class="section-desc">All form control patterns with before/after states</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-3">
+      <!-- Toggles -->
+      <div class="rounded-bg">
+        <div class="section-desc">Toggle Switch</div>
+        <div class="flex flex-col gap-4">
+          <div class="toggle-row">
+            <div class="toggle off"></div>
+            <span class="toggle-label">Notifications Off</span>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle on"></div>
+            <span class="toggle-label" style="color:var(--color-text-primary)">Notifications On</span>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle on" style="opacity:0.4"></div>
+            <span class="toggle-label" style="opacity:0.4">Disabled (On)</span>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle off" style="opacity:0.4"></div>
+            <span class="toggle-label" style="opacity:0.4">Disabled (Off)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="rounded-bg">
+        <div class="section-desc">Checkboxes</div>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <div class="custom-checkbox"></div>
+            <span style="font-size:14px;color:var(--color-text-secondary)">Unchecked</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="custom-checkbox checked">✓</div>
+            <span style="font-size:14px;color:var(--color-text-primary)">Checked</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="custom-checkbox indeterminate">−</div>
+            <span style="font-size:14px;color:var(--color-text-secondary)">Indeterminate</span>
+          </div>
+          <div class="flex items-center gap-3" style="opacity:0.4">
+            <div class="custom-checkbox"></div>
+            <span style="font-size:14px;color:var(--color-text-muted)">Disabled</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Radios -->
+      <div class="rounded-bg">
+        <div class="section-desc">Radio Buttons</div>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <div class="custom-radio"></div>
+            <span style="font-size:14px;color:var(--color-text-secondary)">Economy</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="custom-radio checked"></div>
+            <span style="font-size:14px;color:var(--color-text-primary)">Business (Selected)</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="custom-radio"></div>
+            <span style="font-size:14px;color:var(--color-text-secondary)">First Class</span>
+          </div>
+          <div class="flex items-center gap-3" style="opacity:0.4">
+            <div class="custom-radio"></div>
+            <span style="font-size:14px;color:var(--color-text-muted)">Unavailable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sliders & Progress -->
+    <div style="margin-top:24px" class="grid-2">
+      <div class="rounded-bg">
+        <div class="section-desc">Range Slider</div>
+        <div style="padding: 8px 0 20px">
+          <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:12px">Price Range · $120 – $850</div>
+          <div class="slider-track">
+            <div class="slider-fill" style="width:65%"></div>
+            <div class="slider-thumb" style="left:65%"></div>
+          </div>
+        </div>
+        <div style="padding: 8px 0">
+          <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:12px">Trip Duration · 7 days</div>
+          <div class="slider-track">
+            <div class="slider-fill" style="width:35%"></div>
+            <div class="slider-thumb" style="left:35%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-bg">
+        <div class="section-desc">Progress Bars</div>
+        <div class="flex flex-col gap-4">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:12px;color:var(--color-text-secondary)">Trip completion</span>
+              <span style="font-size:12px;color:var(--color-primary)">75%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:12px;color:var(--color-text-secondary)">Thin</span>
+              <span style="font-size:12px;color:var(--color-primary)">40%</span>
+            </div>
+            <div class="progress-bar progress-thin"><div class="progress-fill" style="width:40%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:12px;color:var(--color-text-secondary)">Thick</span>
+              <span style="font-size:12px;color:var(--color-primary)">90%</span>
+            </div>
+            <div class="progress-bar progress-thick"><div class="progress-fill" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">Skeleton Loading</div>
+            <div class="skeleton" style="height:14px;width:80%;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:14px;width:60%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Avatar Scale -->
+    <div style="margin-top:24px">
+      <div class="section-desc">Avatar Scale & States</div>
+      <div class="rounded-bg">
+        <div class="flex gap-6 flex-wrap items-center">
+          <div class="state-col"><div class="state-label">XS</div><div class="avatar avatar-xs">LR</div></div>
+          <div class="state-col"><div class="state-label">SM</div><div class="avatar avatar-sm">LR</div></div>
+          <div class="state-col"><div class="state-label">MD</div><div class="avatar avatar-md">LR</div></div>
+          <div class="state-col"><div class="state-label">LG</div><div class="avatar avatar-lg">LR</div></div>
+          <div class="state-col"><div class="state-label">XL</div><div class="avatar avatar-xl">LR</div></div>
+          <div style="width:1px;height:60px;background:var(--color-border)"></div>
+          <div class="state-col"><div class="state-label">Online</div><div class="avatar-status"><div class="avatar avatar-md">LR</div></div></div>
+          <div class="state-col"><div class="state-label">Border</div><div class="avatar avatar-md avatar-border">LR</div></div>
+          <div class="state-col"><div class="state-label">Alt Color</div><div class="avatar avatar-md" style="background:linear-gradient(135deg,var(--color-primary-dark),var(--color-primary-light))">LR</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       10. FEEDBACK
+  ══════════════════════════════════════════ -->
+  <section id="feedback" class="section">
+    <div class="section-label">10 · Feedback</div>
+    <div class="section-title">Toasts, Alerts & Notifications</div>
+    <div class="section-desc">All semantic feedback variants</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-2">
+      <div class="toast toast-success">
+        <span class="toast-icon">✅</span>
+        <div><div class="toast-title">Booking Confirmed!</div><div class="toast-desc">Your trip to Manarola has been booked for June 6.</div></div>
+      </div>
+      <div class="toast toast-error">
+        <span class="toast-icon">❌</span>
+        <div><div class="toast-title">Payment Failed</div><div class="toast-desc">Unable to process your card. Please check your details.</div></div>
+      </div>
+      <div class="toast toast-warning">
+        <span class="toast-icon">⚠️</span>
+        <div><div class="toast-title">Limited Availability</div><div class="toast-desc">Only 2 spots left for this tour. Book soon!</div></div>
+      </div>
+      <div class="toast toast-info">
+        <span class="toast-icon">ℹ️</span>
+        <div><div class="toast-title">New Route Available</div><div class="toast-desc">A new coastal route has been added to your saved trips.</div></div>
+      </div>
+      <div class="toast toast-primary">
+        <span class="toast-icon">✈️</span>
+        <div><div class="toast-title">Trip Reminder</div><div class="toast-desc">Your flight to Nangyuan Island departs in 3 hours.</div></div>
+      </div>
+      <!-- Inline Alert -->
+      <div style="background:var(--color-primary-10);border:1px solid var(--color-primary-30);border-radius:var(--radius-lg);padding:16px;display:flex;gap:12px;align-items:flex-start">
+        <span style="font-size:18px">🌍</span>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--color-primary-light)">Pro Tip</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px">Book in advance to get the best deals on popular island destinations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       11. GRADIENTS
+  ══════════════════════════════════════════ -->
+  <section id="gradients" class="section">
+    <div class="section-label">11 · Visual</div>
+    <div class="section-title">Gradients & Overlays</div>
+    <div class="section-desc">Background, card, overlay and accent gradients</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-4 mb-4">
+      <div>
+        <div class="gradient-card" style="background:linear-gradient(135deg, #FF6B2B 0%, #E85520 100%)">
+          <span>Primary · 135°</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">#FF6B2B → #E85520</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:linear-gradient(135deg, #FF8C5A 0%, #FF6B2B 50%, #E85520 100%)">
+          <span>Primary Full</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">Light → Mid → Dark</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:linear-gradient(160deg, #1a2a3a 0%, #0d1a24 100%)">
+          <span>Dark Ocean</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">#1a2a3a → #0d1a24</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 100%)">
+          <span>Card Overlay</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">transparent → rgba(0,0,0,0.85)</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:radial-gradient(ellipse at 80% 50%, rgba(255,107,43,0.30) 0%, transparent 70%), #141414">
+          <span>Hero Accent Glow</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">Radial orange glow</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:linear-gradient(180deg, rgba(255,107,43,0.15) 0%, transparent 100%), var(--color-bg-card)">
+          <span>Card Tint Top</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">Primary tint top-down</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:linear-gradient(to right, var(--color-primary-dark), var(--color-primary-light))">
+          <span>Horizontal Accent</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">Left → Right accent</div>
+      </div>
+      <div>
+        <div class="gradient-card" style="background:conic-gradient(from 180deg, #FF6B2B, #E85520, #FF8C5A, #FF6B2B)">
+          <span>Conic Accent</span>
+        </div>
+        <div style="font-size:11px;color:var(--color-text-muted);margin-top:6px;font-family:monospace">Conic brand gradient</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       12. SPACING & RADIUS
+  ══════════════════════════════════════════ -->
+  <section id="spacing" class="section">
+    <div class="section-label">12 · Foundation</div>
+    <div class="section-title">Spacing Scale & Border Radius</div>
+    <div class="section-desc">Design tokens for consistent layout</div>
+    <div class="section-divider"></div>
+
+    <div class="grid-2">
+      <div class="rounded-bg">
+        <div class="section-desc">Spacing Scale (base 4px)</div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:4px;height:20px"></div><span class="spacing-label">space-1</span><span class="spacing-value">4px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:8px;height:20px"></div><span class="spacing-label">space-2</span><span class="spacing-value">8px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:12px;height:20px"></div><span class="spacing-label">space-3</span><span class="spacing-value">12px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:16px;height:20px"></div><span class="spacing-label">space-4</span><span class="spacing-value">16px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:20px;height:20px"></div><span class="spacing-label">space-5</span><span class="spacing-value">20px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:24px;height:20px"></div><span class="spacing-label">space-6</span><span class="spacing-value">24px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:32px;height:20px"></div><span class="spacing-label">space-8</span><span class="spacing-value">32px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:40px;height:20px"></div><span class="spacing-label">space-10</span><span class="spacing-value">40px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:48px;height:20px"></div><span class="spacing-label">space-12</span><span class="spacing-value">48px</span></div>
+        <div class="spacing-bar"><div class="spacing-block" style="width:64px;height:20px"></div><span class="spacing-label">space-16</span><span class="spacing-value">64px</span></div>
+      </div>
+
+      <div class="rounded-bg">
+        <div class="section-desc">Border Radius Scale</div>
+        <div class="flex flex-wrap gap-4">
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:4px"><span>4px</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-xs</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:8px"><span>8px</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-sm</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:12px"><span>12px</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-md</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:16px"><span>16px</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-lg</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:20px"><span>20px</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-xl</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:24px"><span>24px</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-2xl</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="radius-demo" style="border-radius:9999px"><span>Pill</span></div>
+            <span style="font-size:9px;color:var(--color-text-muted)">radius-pill</span>
+          </div>
+        </div>
+
+        <div style="margin-top:24px">
+          <div class="section-desc">Shadow Scale</div>
+          <div class="flex flex-wrap gap-4">
+            <div style="width:100px;height:60px;background:var(--color-bg-card);border-radius:var(--radius-md);box-shadow:0 2px 8px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center">
+              <span style="font-size:10px;color:var(--color-text-muted)">shadow-sm</span>
+            </div>
+            <div style="width:100px;height:60px;background:var(--color-bg-card);border-radius:var(--radius-md);box-shadow:0 4px 16px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center">
+              <span style="font-size:10px;color:var(--color-text-muted)">shadow-md</span>
+            </div>
+            <div style="width:100px;height:60px;background:var(--color-bg-card);border-radius:var(--radius-md);box-shadow:0 8px 32px rgba(0,0,0,0.50);display:flex;align-items:center;justify-content:center">
+              <span style="font-size:10px;color:var(--color-text-muted)">shadow-lg</span>
+            </div>
+            <div style="width:100px;height:60px;background:var(--color-bg-card);border-radius:var(--radius-md);box-shadow:0 4px 20px rgba(255,107,43,0.40);display:flex;align-items:center;justify-content:center;border:1px solid var(--color-primary-20)">
+              <span style="font-size:10px;color:var(--color-primary)">shadow-primary</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       13. HERO DEMO
+  ══════════════════════════════════════════ -->
+  <section id="hero" class="section">
+    <div class="section-label">13 · Composition</div>
+    <div class="section-title">Hero / Splash Screen Demo</div>
+    <div class="section-desc">How the theme tokens compose in a real screen layout</div>
+    <div class="section-divider"></div>
+
+    <div class="hero-demo">
+      <div style="max-width:480px">
+        <span class="badge badge-primary-soft badge-sm mb-3" style="display:inline-flex">🌍 Travel Smarter</span>
+        <h1 style="font-size:48px;font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin:16px 0 20px">
+          Unlock the World<br/><span style="color:var(--color-primary)">Around You</span>
+        </h1>
+        <p style="font-size:16px;color:#B0B0B0;line-height:1.7;margin-bottom:32px;max-width:400px">
+          Organize your trips, discover new destinations, and secure memorable experiences across the globe.
+        </p>
+        <div class="flex gap-3 flex-wrap">
+          <button class="btn btn-primary btn-lg">Get Started →</button>
+          <button class="btn btn-secondary btn-lg">← Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destination Card Demo -->
+    <div style="margin-top:32px">
+      <div class="section-desc">Destination Detail Screen Elements</div>
+      <div class="rounded-bg">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <div style="font-size:22px;font-weight:800">Nangyuan Island</div>
+            <div style="font-size:13px;color:var(--color-text-muted);margin-top:4px">📍 Suratthani, Indonesia</div>
+          </div>
+          <div class="flex gap-2">
+            <span class="icon-container round-md ic-dark">❤️</span>
+            <span class="icon-container round-md ic-dark">🔖</span>
+            <span class="icon-container round-md ic-dark">⬆️</span>
+          </div>
+        </div>
+        <div class="flex gap-3 mb-4 flex-wrap">
+          <div style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--color-bg-card);border-radius:var(--radius-pill)">
+            <span>⭐</span><span style="font-size:13px;font-weight:600">4.9</span><span style="font-size:11px;color:var(--color-text-muted)">(240 reviews)</span>
+          </div>
+          <span class="badge badge-success badge-md">● Sunny 30°C</span>
+          <span class="badge badge-primary-soft badge-md">7 Activities</span>
+          <span class="badge badge-neutral badge-md">4 PM – 7 PM</span>
+        </div>
+        <div class="divider"></div>
+        <div class="flex items-center justify-between mt-4">
+          <div>
+            <div style="font-size:12px;color:var(--color-text-muted)">Starting from</div>
+            <div style="font-size:24px;font-weight:800;color:var(--color-primary)">$240<span style="font-size:14px;color:var(--color-text-muted);font-weight:400"> /person</span></div>
+          </div>
+          <button class="btn btn-primary btn-lg">Book Now →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /dashboard-body -->
+
+<!-- CSS for spin animation -->
+<style>
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+
+</body>
+</html>

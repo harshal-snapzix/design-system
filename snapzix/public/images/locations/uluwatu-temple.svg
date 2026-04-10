@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF6B2B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FF8C5A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1a0d08" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1a10"/>
+      <stop offset="100%" stop-color="#0d0806"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <!-- Ocean -->
+  <ellipse cx="200" cy="280" rx="300" ry="60" fill="#0d1a2a" opacity="0.8"/>
+  <!-- Cliff silhouette -->
+  <path d="M0 300 L0 180 Q60 160 100 140 L120 120 L140 110 L180 200 L220 200 L260 110 L280 120 L300 140 Q340 160 400 180 L400 300 Z" fill="url(#cliff)"/>
+  <!-- Temple structure -->
+  <rect x="170" y="85" width="60" height="30" fill="#1a1008" opacity="0.9"/>
+  <polygon points="170,85 230,85 200,60" fill="#1a1008" opacity="0.9"/>
+  <rect x="185" y="95" width="30" height="20" fill="#0d0806"/>
+  <!-- Sun -->
+  <circle cx="200" cy="80" r="28" fill="#FF6B2B" opacity="0.4"/>
+  <circle cx="200" cy="80" r="18" fill="#FF8C5A" opacity="0.6"/>
+  <!-- Label -->
+  <rect x="12" y="262" width="140" height="28" rx="6" fill="rgba(0,0,0,0.55)"/>
+  <text x="20" y="281" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Uluwatu Temple</text>
+  <text x="20" y="294" font-family="Inter,sans-serif" font-size="10" fill="#B0B0B0">Bali, Indonesia</text>
+</svg>

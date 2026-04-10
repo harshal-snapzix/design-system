@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════
+   SNAPZIX DESIGN TOKENS — Tailwind v4 @theme
+   Source: Themes/theme-dashboard.html
+   All tokens auto-generate utility classes:
+     --color-primary → bg-primary, text-primary, border-primary
+     --radius-pill   → rounded-pill
+     --spacing-*     → (used via inline styles / custom utilities)
+════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Brand Colors ── */
+  --color-primary:          #FF6B2B;
+  --color-primary-light:    #FF8C5A;
+  --color-primary-dark:     #E85520;
+  --color-primary-10:       rgba(255, 107, 43, 0.10);
+  --color-primary-20:       rgba(255, 107, 43, 0.20);
+  --color-primary-30:       rgba(255, 107, 43, 0.30);
+
+  /* ── Backgrounds ── */
+  --color-bg-base:          #0F0F0F;
+  --color-bg-surface:       #1A1A1A;
+  --color-bg-card:          #242424;
+  --color-bg-elevated:      #2E2E2E;
+  --color-bg-overlay:       rgba(0, 0, 0, 0.60);
+
+  /* ── Text ── */
+  --color-text-primary:     #FFFFFF;
+  --color-text-secondary:   #B0B0B0;
+  --color-text-muted:       #6E6E6E;
+  --color-text-dark:        #111111;
+
+  /* ── Semantic ── */
+  --color-success:          #4CAF50;
+  --color-warning:          #FFC107;
+  --color-error:            #F44336;
+  --color-info:             #2196F3;
+
+  /* ── Border ── */
+  --color-border:           rgba(255, 255, 255, 0.10);
+  --color-border-focus:     #FF6B2B;
+
+  /* ── Typography ── */
+  --font-sans:              "Inter", sans-serif;
+
+  /* ── Border Radius ── */
+  --radius-xs:              4px;
+  --radius-sm:              8px;
+  --radius-md:              12px;
+  --radius-lg:              16px;
+  --radius-xl:              20px;
+  --radius-2xl:             24px;
+  --radius-pill:            9999px;
+
+  /* ── Shadows (as CSS vars, used inline) ── */
+  --shadow-sm:              0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md:              0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg:              0 8px 32px rgba(0, 0, 0, 0.50);
+  --shadow-primary:         0 4px 20px rgba(255, 107, 43, 0.40);
+  --shadow-primary-lg:      0 8px 40px rgba(255, 107, 43, 0.55);
+}
+
+/* ════════════════════════════════════════════════
+   UTILITY HELPERS
+════════════════════════════════════════════════ */
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ════════════════════════════════════════════════
+   BASE STYLES
+════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+/* ════════════════════════════════════════════════
+   MOBILE APP CONTAINER
+   Constrains the app to a 375px mobile viewport
+   centered on desktop — consistent across all screens
+════════════════════════════════════════════════ */
+.app-shell {
+  width: 100%;
+  max-width: 375px;
+  height: 100svh;
+  margin: 0 auto;
+  background-color: var(--color-bg-base);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* On desktop — show device frame */
+@media (min-width: 640px) {
+  body {
+    background-color: #080808;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .app-shell {
+    min-height: 812px;
+    height: 812px;
+    border-radius: 44px;
+    border: 1.5px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+      0 0 0 6px rgba(255, 255, 255, 0.03),
+      0 40px 100px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+  }
+}

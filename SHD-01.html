@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snapzix - SHD-01 Shot Detail View</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons for high-quality iconography -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    /* ─────────────────────────────────────────────
+       DESIGN TOKENS (From Theme Dashboard)
+    ───────────────────────────────────────────── */
+    :root {
+      /* Brand Colors */
+      --color-primary:        #FF6B2B;
+      --color-primary-light:  #FF8C5A;
+      --color-primary-dark:   #E85520;
+      --color-primary-10:     rgba(255,107,43,0.10);
+      --color-primary-20:     rgba(255,107,43,0.20);
+      --color-primary-30:     rgba(255,107,43,0.30);
+
+      /* Backgrounds */
+      --color-bg-base:        #0F0F0F;
+      --color-bg-surface:     #1A1A1A;
+      --color-bg-card:        #242424;
+      --color-bg-elevated:    #2E2E2E;
+      --color-bg-overlay:     rgba(0,0,0,0.60);
+      --color-bg-white:       #FFFFFF;
+
+      /* Text */
+      --color-text-primary:   #FFFFFF;
+      --color-text-secondary: #B0B0B0;
+      --color-text-muted:     #6E6E6E;
+
+      /* Border */
+      --color-border:         rgba(255,255,255,0.10);
+
+      /* Typography */
+      --font-family:          'Inter', sans-serif;
+      
+      /* Spacing */
+      --space-2:   8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-5:  20px;
+      --space-6:  24px;
+      --space-8:  32px;
+
+      /* Radius */
+      --radius-sm:   8px;
+      --radius-md:  12px;
+      --radius-lg:  16px;
+      --radius-xl:  20px;
+      --radius-pill:9999px;
+
+      /* Shadows */
+      --shadow-primary: 0 4px 20px rgba(255,107,43,0.40);
+      --shadow-primary-lg: 0 8px 32px rgba(255,107,43,0.55);
+
+      /* Transitions */
+      --transition-fast:   all 0.15s ease;
+      --transition-normal: all 0.25s ease;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-family);
+      background: var(--color-bg-base);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile App Container */
+    .app-container {
+      width: 100%;
+      max-width: 414px; /* iPhone Max width */
+      background: var(--color-bg-base);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    }
+
+    /* ─────────────────────────────────────────────
+       BUTTONS & BADGES
+    ───────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      border: none; cursor: pointer;
+      font-family: var(--font-family);
+      font-weight: 600;
+      transition: var(--transition-normal);
+      white-space: nowrap;
+      outline: none;
+    }
+    .btn-lg  { padding: 15px 24px; font-size: 16px; border-radius: var(--radius-pill); }
+    
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      box-shadow: var(--shadow-primary);
+    }
+    .btn-primary:active { background: var(--color-primary-dark); transform: scale(0.98); }
+    
+    .btn-secondary {
+      background: var(--color-bg-elevated);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+    .btn-secondary:active { background: #3a3a3a; transform: scale(0.98); }
+
+    .btn-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-pill);
+      padding: 0;
+      background: rgba(15, 15, 15, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--color-text-primary);
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .btn-icon:active { transform: scale(0.92); background: rgba(15, 15, 15, 0.6); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px; 
+      font-size: 10px;
+    }
+    .badge-primary-soft { 
+      background: var(--color-primary-10); 
+      color: var(--color-primary); 
+      border: 1px solid var(--color-primary-30); 
+    }
+
+    /* ─────────────────────────────────────────────
+       HEADER & HERO
+    ───────────────────────────────────────────── */
+    .app-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    .header-actions {
+      display: flex; gap: 12px;
+    }
+
+    .hero-section {
+      position: relative;
+      height: 480px;
+      width: 100%;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-size: cover;
+      background-position: center;
+      /* Image with human element, visually rich, moody */
+      background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1000&auto=format&fit=crop');
+    }
+    .hero-gradient {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      /* Gradient as per design instructions */
+      background: linear-gradient(
+        to bottom,
+        rgba(15,15,15,0.10) 0%,
+        rgba(15,15,15,0.60) 60%,
+        rgba(15,15,15,0.95) 100%
+      );
+    }
+    .hero-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px;
+      z-index: 10;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-text-primary);
+      margin: 12px 0 4px 0;
+      line-height: 1.1;
+    }
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ─────────────────────────────────────────────
+       MAIN CONTENT
+    ───────────────────────────────────────────── */
+    .content-section {
+      padding: 24px;
+      padding-bottom: 120px; /* Space for bottom bar */
+      background: var(--color-bg-base);
+    }
+
+    .detail-block {
+      margin-bottom: 32px;
+    }
+    .block-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .block-title i {
+      color: var(--color-primary);
+      font-size: 20px;
+    }
+    .block-text {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Settings Grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .setting-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .setting-icon {
+      color: var(--color-primary);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .setting-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .setting-value {
+      font-size: 14px;
+      color: var(--color-text-primary);
+      font-weight: 700;
+    }
+
+    /* Steps List */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+    .steps-list::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 10px;
+      bottom: 20px;
+      width: 2px;
+      background: var(--color-border);
+      z-index: 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-bg-elevated);
+      border: 2px solid var(--color-bg-base);
+      color: var(--color-primary);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px var(--color-border);
+    }
+    .step-content {
+      padding-top: 4px;
+    }
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Preset Card */
+    .preset-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .preset-card:active {
+      transform: scale(0.98);
+      background: var(--color-bg-elevated);
+    }
+    .preset-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background-size: cover;
+      background-position: center;
+      background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=200&auto=format&fit=crop');
+      flex-shrink: 0;
+    }
+    .preset-info {
+      flex: 1;
+    }
+    .preset-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 2px;
+    }
+    .preset-desc {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+    .preset-arrow {
+      color: var(--color-text-muted);
+      font-size: 20px;
+      padding-right: 8px;
+    }
+
+    /* ─────────────────────────────────────────────
+       BOTTOM ACTION BAR
+    ───────────────────────────────────────────── */
+    .bottom-action-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 414px;
+      background: rgba(15, 15, 15, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--color-border);
+      padding: 16px 24px 32px 24px; /* extra bottom padding for home indicator */
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+    .flex-1 { flex: 1; }
+    
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <!-- Back to LOC-01 -->
+      <button class="btn-icon" aria-label="Go back">
+        <i class="ph ph-caret-left"></i>
+      </button>
+      <div class="header-actions">
+        <button class="btn-icon" aria-label="Share">
+          <i class="ph ph-export"></i>
+        </button>
+        <button class="btn-icon" aria-label="Bookmark">
+          <i class="ph ph-bookmark-simple"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Image Section -->
+    <div class="hero-section">
+      <!-- Image sourced from Unsplash with a clear human element (couple at sunset) -->
+      <div class="hero-bg"></div>
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="badge badge-primary-soft mb-2">Couple Portrait</div>
+        <h1 class="hero-title">Golden Hour Embrace</h1>
+        <p class="hero-subtitle">
+          <i class="ph-fill ph-map-pin" style="color: var(--color-primary);"></i>
+          Uluwatu Temple, Bali
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="content-section">
+      
+      <!-- Pose & Vibe Description -->
+      <section class="detail-block">
+        <h3 class="block-title">
+          <i class="ph-fill ph-sparkle"></i>
+          Pose & Vibe
+        </h3>
+        <p class="block-text">
+          Stand facing each other with the sunset directly behind to create a strong silhouette. Keep a slight distance between bodies to let the light leak through, emphasizing the connection and warmth of the golden hour.
+        </p>
+      </section>
+
+      <!-- Camera Settings -->
+      <section class="detail-block">
+        <h3 class="block-title">
+          <i class="ph-fill ph-aperture"></i>
+          Camera Settings
+        </h3>
+        <div class="settings-grid">
+          <div class="setting-card">
+            <i class="ph ph-camera setting-icon"></i>
+            <span class="setting-label">Mode</span>
+            <span class="setting-value">Manual</span>
+          </div>
+          <div class="setting-card">
+            <i class="ph ph-f-stop setting-icon"></i>
+            <span class="setting-label">Aperture</span>
+            <span class="setting-value">f/2.8</span>
+          </div>
+          <div class="setting-card">
+            <i class="ph ph-sun setting-icon"></i>
+            <span class="setting-label">ISO</span>
+            <span class="setting-value">100</span>
+          </div>
+          <div class="setting-card">
+            <i class="ph ph-timer setting-icon"></i>
+            <span class="setting-label">Shutter</span>
+            <span class="setting-value">1/500</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Setup Instructions -->
+      <section class="detail-block">
+        <h3 class="block-title">
+          <i class="ph-fill ph-list-numbers"></i>
+          Setup Instructions
+        </h3>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4 class="step-title">Find the angle</h4>
+              <p class="step-desc">Position the camera low to the ground, angling slightly upward to capture more sky and frame the subjects against the sun.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4 class="step-title">Lock focus & exposure</h4>
+              <p class="step-desc">Tap on the subjects to lock focus, then drag the exposure slider down to darken the silhouettes completely.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4 class="step-title">Direct the pose</h4>
+              <p class="step-desc">Ask the couple to hold hands and look at each other. Wait for the sun to hit the exact center between them before shooting.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suggested Preset -->
+      <section class="detail-block">
+        <h3 class="block-title">
+          <i class="ph-fill ph-magic-wand"></i>
+          Suggested Preset
+        </h3>
+        <div class="preset-card">
+          <div class="preset-thumb"></div>
+          <div class="preset-info">
+            <h4 class="preset-name">Cinematic Warmth</h4>
+            <p class="preset-desc">Boosts oranges and deepens shadows for a dramatic sunset effect.</p>
+          </div>
+          <i class="ph ph-caret-right preset-arrow"></i>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <div class="bottom-action-bar">
+      <!-- Triggers SHD-02 Save to Plan Sheet -->
+      <button class="btn btn-secondary btn-lg flex-1">
+        <i class="ph ph-folder-plus text-lg"></i>
+        Save to Plan
+      </button>
+      <!-- Triggers CAP-01 Pre-Capture Setup -->
+      <button class="btn btn-primary btn-lg flex-1">
+        <i class="ph-fill ph-camera text-lg"></i>
+        Start Capture
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>

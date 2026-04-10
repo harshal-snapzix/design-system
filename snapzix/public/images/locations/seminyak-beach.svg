@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="beachSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="50%" stop-color="#1a3a5c"/>
+      <stop offset="100%" stop-color="#2a5a7a"/>
+    </linearGradient>
+    <linearGradient id="beachSand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8a96e"/>
+      <stop offset="100%" stop-color="#a07840"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="400" height="300" fill="url(#beachSky)"/>
+  <!-- Ocean -->
+  <rect x="0" y="140" width="400" height="80" fill="#1a5a7a" opacity="0.8"/>
+  <rect x="0" y="140" width="400" height="30" fill="#2a7a9a" opacity="0.5"/>
+  <!-- Sand -->
+  <path d="M0 200 Q100 190 200 195 Q300 200 400 190 L400 300 L0 300 Z" fill="url(#beachSand)"/>
+  <!-- Sun setting -->
+  <circle cx="200" cy="130" r="32" fill="#FF6B2B" opacity="0.35"/>
+  <circle cx="200" cy="130" r="22" fill="#FFB347" opacity="0.5"/>
+  <!-- Sun reflection -->
+  <path d="M185 165 L215 165 L220 200 L180 200 Z" fill="#FF8C5A" opacity="0.15"/>
+  <!-- Wave lines -->
+  <path d="M0 165 Q80 155 160 165 Q240 175 320 165 Q360 160 400 165" stroke="white" stroke-width="1.5" fill="none" opacity="0.25"/>
+  <path d="M0 178 Q80 168 160 178 Q240 188 320 178 Q360 173 400 178" stroke="white" stroke-width="1" fill="none" opacity="0.15"/>
+  <!-- Beach umbrella silhouette -->
+  <line x1="120" y1="220" x2="120" y2="195" stroke="#5a3a1a" stroke-width="2"/>
+  <path d="M100 195 Q120 185 140 195" stroke="#FF6B2B" stroke-width="2" fill="#FF6B2B" opacity="0.7"/>
+  <!-- Palm tree -->
+  <line x1="320" y1="300" x2="330" y2="200" stroke="#3a2a10" stroke-width="5" stroke-linecap="round"/>
+  <path d="M330 200 Q350 180 370 185 Q350 195 345 210" fill="#2a4a1a" opacity="0.8"/>
+  <path d="M330 200 Q310 175 295 182 Q315 195 318 210" fill="#2a4a1a" opacity="0.8"/>
+  <!-- Label -->
+  <rect x="12" y="262" width="130" height="28" rx="6" fill="rgba(0,0,0,0.55)"/>
+  <text x="20" y="281" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Seminyak Beach</text>
+  <text x="20" y="294" font-family="Inter,sans-serif" font-size="10" fill="#B0B0B0">Seminyak, Bali</text>
+</svg>
